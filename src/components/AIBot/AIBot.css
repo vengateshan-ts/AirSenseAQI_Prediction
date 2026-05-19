@@ -1,0 +1,461 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* ─── Overlay / backdrop ─────────────────────────────────────── */
+.aibot-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 24px;
+  pointer-events: none;
+  font-family: 'Inter', sans-serif;
+}
+
+/* ─── Panel ──────────────────────────────────────────────────── */
+.aibot-panel {
+  pointer-events: all;
+  width: 390px;
+  max-height: 82vh;
+  display: flex;
+  flex-direction: column;
+  background: rgba(8, 16, 34, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 22px;
+  backdrop-filter: blur(24px);
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.05),
+    0 30px 80px rgba(0,0,0,0.7),
+    0 0 60px rgba(99,102,241,0.08);
+  overflow: hidden;
+  transform: translateY(40px) scale(0.97);
+  opacity: 0;
+  transition: transform 0.4s cubic-bezier(.22,1,.36,1), opacity 0.35s ease;
+}
+
+.aibot-overlay.visible .aibot-panel {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+/* ─── Header ─────────────────────────────────────────────────── */
+.aibot-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 18px;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+
+.aibot-header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.aibot-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  border: 1px solid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  animation: pulse 2.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(99,102,241,0); }
+  50% { box-shadow: 0 0 0 6px rgba(99,102,241,0.12); }
+}
+
+.aibot-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #e8f0ff;
+}
+
+.aibot-subtitle {
+  font-size: 0.72rem;
+  color: rgba(150,180,255,0.5);
+  margin-top: 1px;
+}
+
+.aibot-close {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 8px;
+  color: rgba(180,200,255,0.5);
+  cursor: pointer;
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  transition: background 0.2s, color 0.2s;
+}
+
+.aibot-close:hover {
+  background: rgba(239,68,68,0.12);
+  color: #fca5a5;
+}
+
+/* ─── AQI Badge ──────────────────────────────────────────────── */
+.aibot-aqi-badge {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 14px 16px 0;
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 1px solid;
+}
+
+.aibot-emoji {
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+.aibot-aqi-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.aibot-aqi-value {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.aibot-aqi-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.aibot-pollutants {
+  margin-left: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-end;
+}
+
+.aibot-pill {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 6px;
+  padding: 3px 9px;
+  font-size: 0.72rem;
+  color: rgba(180,210,255,0.7);
+  white-space: nowrap;
+}
+
+.aibot-pill b {
+  color: #a5b4fc;
+}
+
+/* ─── Greeting ───────────────────────────────────────────────── */
+.aibot-greeting {
+  padding: 14px 16px 0;
+}
+
+.aibot-greeting-bubble {
+  background: rgba(99,102,241,0.08);
+  border: 1px solid rgba(99,102,241,0.18);
+  border-radius: 0 14px 14px 14px;
+  padding: 12px 14px;
+  font-size: 0.87rem;
+  color: #d0e0ff;
+  line-height: 1.55;
+  position: relative;
+}
+
+.aibot-greeting-bubble strong {
+  color: #93c5fd;
+  font-weight: 700;
+}
+
+.aibot-cursor {
+  display: inline-block;
+  width: 2px;
+  color: #6366f1;
+  animation: blink 0.75s step-end infinite;
+  margin-left: 1px;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* ─── Headline ───────────────────────────────────────────────── */
+.aibot-headline {
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 12px 16px 0;
+  animation: fadeSlideIn 0.4s ease;
+}
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── Tabs ───────────────────────────────────────────────────── */
+.aibot-tabs {
+  display: flex;
+  gap: 0;
+  margin: 12px 16px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  animation: fadeSlideIn 0.4s ease;
+}
+
+.aibot-tab {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 14px;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: rgba(150,180,255,0.45);
+  font-size: 0.78rem;
+  font-weight: 500;
+  font-family: 'Inter', sans-serif;
+  cursor: pointer;
+  transition: color 0.2s, border-bottom-color 0.2s;
+  margin-bottom: -1px;
+}
+
+.aibot-tab.active {
+  font-weight: 700;
+}
+
+.aibot-tab:hover:not(.active) {
+  color: rgba(180,205,255,0.7);
+}
+
+/* ─── Tips List ──────────────────────────────────────────────── */
+.aibot-tips-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  animation: fadeSlideIn 0.35s ease;
+}
+
+.aibot-tips-list::-webkit-scrollbar {
+  width: 4px;
+}
+.aibot-tips-list::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.1);
+  border-radius: 4px;
+}
+
+.aibot-tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 11px;
+  border: 1px solid;
+  animation: tipSlide 0.35s ease both;
+}
+
+@keyframes tipSlide {
+  from { opacity: 0; transform: translateX(-10px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.aibot-tip.do {
+  background: rgba(34,197,94,0.07);
+  border-color: rgba(34,197,94,0.18);
+}
+
+.aibot-tip.dont {
+  background: rgba(239,68,68,0.07);
+  border-color: rgba(239,68,68,0.18);
+}
+
+.tip-icon {
+  font-size: 1.25rem;
+  line-height: 1;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.tip-text {
+  font-size: 0.83rem;
+  color: #d0e0ff;
+  line-height: 1.5;
+}
+
+/* ─── Groups tab ─────────────────────────────────────────────── */
+.aibot-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.aibot-groups-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: rgba(150,180,255,0.55);
+  margin-bottom: 4px;
+}
+
+.aibot-group-pill {
+  background: rgba(249,115,22,0.08);
+  border: 1px solid rgba(249,115,22,0.22);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 0.84rem;
+  color: #fdba74;
+  font-weight: 500;
+  animation: tipSlide 0.35s ease both;
+}
+
+/* ─── Footer ─────────────────────────────────────────────────── */
+.aibot-footer {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 9px 18px;
+  font-size: 0.68rem;
+  color: rgba(130,160,210,0.35);
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+/* ─── Floating trigger button ────────────────────────────────── */
+.aibot-trigger-btn {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 99998;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(135deg, #1e293b, #0f172a);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 50px;
+  padding: 10px 20px 10px 14px;
+  color: #e0eeff;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.05);
+  transition: transform 0.2s, box-shadow 0.2s;
+  animation: triggerPop 0.4s cubic-bezier(.22,1,.36,1);
+}
+
+@keyframes triggerPop {
+  from { transform: scale(0.7) translateY(20px); opacity: 0; }
+  to   { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+.aibot-trigger-btn:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 12px 36px rgba(0,0,0,0.6), 0 0 20px rgba(99,102,241,0.2);
+}
+
+.aibot-trigger-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.aibot-trigger-texts {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.aibot-trigger-main {
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: #e0eeff;
+}
+
+.aibot-trigger-sub {
+  font-size: 0.68rem;
+  color: rgba(150,180,255,0.55);
+}
+
+.aibot-trigger-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  animation: dotPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes dotPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.7); }
+}
+
+/* ─── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .aibot-overlay { padding: 12px; }
+  .aibot-panel { width: 100%; max-height: 75vh; }
+  .aibot-trigger-btn { bottom: 16px; right: 16px; }
+}
+
+/* ─── Travel Advisory Card ───────────────────────────────────── */
+.travel-advisory-card {
+  display: flex;
+  gap: 14px;
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px solid;
+  animation: tipSlide 0.4s ease both;
+}
+
+.travel-advisory-icon {
+  font-size: 2.2rem;
+  line-height: 1;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.travel-advisory-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.travel-advisory-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.travel-advisory-hours {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 8px;
+  padding: 5px 12px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  width: fit-content;
+}
+
+.travel-advisory-msg {
+  font-size: 0.83rem;
+  color: #d0e0ff;
+  line-height: 1.55;
+  margin: 0;
+}
+
